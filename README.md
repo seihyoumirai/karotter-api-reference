@@ -4891,6 +4891,12 @@ Response 200: {"message": "記事を削除しました"}
 
 ---
 
+## 振り返り (Year Review) エンドポイント
+
+---
+
+### 振り返りを閲覧
+
 ```
 GET /year-review
 
