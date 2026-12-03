@@ -104,7 +104,7 @@ Karotterの非公式APIリファレンスです。
 
 | 形態 | 内容 |
 |-----|-----|
-| エンドポイント | 計26カテゴリー / 計473件 |
+| エンドポイント | 計26カテゴリー / 計477件 |
 | Socket.IO イベント | 計7カテゴリー / 計71件 |
 
 ---
@@ -3152,12 +3152,14 @@ Response 200: {"birthdays":[]}
 | `activitypub` | 外部ユーザー | ActivityPub経由で取得したユーザーを非表示 |
 | `dm` | DM削除 | 1対1のDMの削除 |
 | `communities` | コミュニティ管理 | コミュニティの削除、更新、制限など |
+| `media-complaints` | 外部通報・メディア削除 | 外部の通報やメディア削除に関連する |
 | `posts` | カロート管理 | 検索、R18強制、非表示、削除 |
 | `stories` | ストーリー管理 | 検索、R18強制、非表示、削除、有効期限表示 |
 | `music` | 楽曲審査 | 音楽の審査をする |
 | `recommend` | おすすめ β | おすすめアルゴリズムテスト (userId指定、スコア詳細表示) |
 | `trending` | トレンド β | トレンドアルゴリズムテスト (velocity, uniqueActors, engagementRate) |
 | `survey` | アンケート | おすすめ満足度アンケート結果 (投票数、満足度スコア) |
+| `attacks` | 攻撃マップ | Karotterへの攻撃のマップを閲覧する |
 
 #### 削除済み
 
@@ -3399,6 +3401,7 @@ PATCH  /control-room-x9k2/stories/{id}/flags
 #### 音楽管理
 
 ```
+GET    /control-room-x9k2/story-music/submissions
 PATCH  /control-room-x9k2/story-music/submissions/{id}
 ```
 
@@ -3419,6 +3422,7 @@ GET  /control-room-x9k2/moderation/automod
 GET  /control-room-x9k2/moderation/words
 GET  /control-room-x9k2/moderation/rules
 GET  /control-room-x9k2/flagged-content
+GET  /control-room-x9k2/media/lookup
 ```
 
 #### BAN
@@ -3488,6 +3492,7 @@ GET /control-room-x9k2/stats
 GET /control-room-x9k2/stats/users
 GET /control-room-x9k2/stats/posts
 GET /control-room-x9k2/stats/daily
+GET /control-room-x9k2/security/attacks
 ```
 
 #### 申請 / リクエスト
@@ -4491,6 +4496,14 @@ GET https://karotter.com/embed/{postId}     → 投稿の埋め込みHTML
 GET https://karotter.com/oembed?url={url}   → oEmbed形式
 ```
 - フロントエンドルート（`/api/` 配下ではない）
+
+---
+
+### システム
+
+```
+POST /usage/heartbeat
+```
 
 ---
 
