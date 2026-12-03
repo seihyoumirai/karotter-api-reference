@@ -104,7 +104,7 @@ Karotterの非公式APIリファレンスです。
 
 | 形態 | 内容 |
 |-----|-----|
-| エンドポイント | 計26カテゴリー / 計477件 |
+| エンドポイント | 計26カテゴリー / 計478件 |
 | Socket.IO イベント | 計7カテゴリー / 計71件 |
 
 ---
@@ -3423,6 +3423,7 @@ GET  /control-room-x9k2/moderation/words
 GET  /control-room-x9k2/moderation/rules
 GET  /control-room-x9k2/flagged-content
 GET  /control-room-x9k2/media/lookup
+GET  /control-room-x9k2/disclosure-requests
 ```
 
 #### BAN
