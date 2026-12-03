@@ -2,7 +2,7 @@
 
 Karotterの非公式APIリファレンスです。
 
-※2026/11/14以降更新を行っていません。
+※APIのレスポンスなどが変わっている可能性があります。
 
 ## 参考
 - [にぱさんの非公式APIリファレンス](https://github.com/cUDGk/karotter-api)
@@ -83,6 +83,11 @@ Karotterの非公式APIリファレンスです。
 | [掲示板 (Boards) エンドポイント](#掲示板-boards-エンドポイント) | 掲示板エンドポイントについて |
 | [ニュース (News) エンドポイント](#ニュース-news-エンドポイント) | ニュースエンドポイントについて |
 
+### 期間限定のエンドポイント
+| タイトル | 説明 |
+|---------|------|
+| [振り返り (Year Review) エンドポイント](#振り返り-year-review-エンドポイント) | 振り返りエンドポイントについて |
+
 ### その他
 | タイトル | 説明 |
 |---------|------|
@@ -99,7 +104,7 @@ Karotterの非公式APIリファレンスです。
 
 | 形態 | 内容 |
 |-----|-----|
-| エンドポイント | 計26カテゴリー / 計472件 |
+| エンドポイント | 計26カテゴリー / 計473件 |
 | Socket.IO イベント | 計7カテゴリー / 計71件 |
 
 ---
@@ -4547,7 +4552,9 @@ Response 200:
 
 ---
 
-# 廃止済みAPIエンドポイント
+## 廃止済みAPIエンドポイント
+
+以下は廃止済みの機能に関係するAPIである。
 
 ---
 
@@ -4875,6 +4882,81 @@ Response 200: {"message": "記事を削除しました"}
 - コメント・いいねは一般ユーザーも可能
 - 画像関連フィールド（thumbnailUrl, coverImageUrl, ogImageUrl）はフルURLを指定
 - カテゴリー例: `general`, `society`, `politics`, `economy`, `technology`, `culture`, `entertainment`, `sports`を指定可能
+
+---
+
+# 期間限定のエンドポイント
+
+以下は期間限定のイベントエンドポイントである。
+
+---
+
+```
+GET /year-review
+
+Response 200:
+{
+    "available": true,
+    "year": 2026,
+    "visibleUntil": "2027-01-10T15:00:00.000Z",
+    "data": {
+        "to": "2026-11-30",
+        "from": "2026-03-18",
+        "year": 2026,
+        "hours": [ ... ],
+        "posts": 142,
+        "months": [ ... ],
+        "dmUsers": [ ... ],
+        "persona": {
+            "time": "夜の",
+            "style": "コツコツ型"
+        },
+        "replies": 14,
+        "topPost": {
+            "id": 1995066,
+            "likes": 11,
+            "content": "...",
+            "replies": 1,
+            "mediaUrl": null,
+            "rekarots": 0,
+            "createdAt": "2026-10-09T01:18:24.351Z",
+            "reactions": 7
+        },
+        "version": 3,
+        "peakHour": 22,
+        "topPosts": {
+            "likes": { ... },
+            "replies": { ... },
+            "rekarots": { ... },
+            "reactions": { ... }
+        },
+        "reactions": [
+            {
+                "count": 8,
+                "emoji": "🫳"
+            },
+            {
+                "count": 2,
+                "emoji": "👍"
+            },
+            {
+                "count": 2,
+                "emoji": "🤔"
+            }
+        ],
+        "dmMessages": 1,
+        "likedUsers": [ ... ],
+        "likesGiven": 82,
+        "peakWeekday": 2,
+        "averageLikes": 3,
+        "likedByUsers": [ ... ],
+        "repliedUsers": [ ... ],
+        "likesReceived": 401,
+        "reactionsTotal": 21,
+        "repliedByUsers": [ ... ]
+    }
+}
+```
 
 ---
 
