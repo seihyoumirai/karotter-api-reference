@@ -104,7 +104,7 @@ Karotterの非公式APIリファレンスです。
 
 | 形態 | 内容 |
 |-----|-----|
-| エンドポイント | 計26カテゴリー / 計478件 |
+| エンドポイント | 計26カテゴリー / 計481件 |
 | Socket.IO イベント | 計7カテゴリー / 計71件 |
 
 ---
@@ -3210,6 +3210,7 @@ Response:
 | `ORANGE` | オレンジ: 認証済みマーク |
 | `PINK` | ピンク: 認証済みマーク |
 | `MUSIC` | 音楽: 承認済み音楽クリエイター |
+| `MUSIC` | イラスト: 承認済みイラストレーター |
 - 複数マーク同時付与可能（配列で管理）
 
 #### フラグ操作
@@ -3403,6 +3404,14 @@ PATCH  /control-room-x9k2/stories/{id}/flags
 ```
 GET    /control-room-x9k2/story-music/submissions
 PATCH  /control-room-x9k2/story-music/submissions/{id}
+```
+
+#### イラストレーター管理
+
+```
+GET    /control-room-x9k2/illustrator-applications
+POST   /control-room-x9k2/illustrator-applications/{id}/{action}
+POST   /control-room-x9k2/users/{id}/illustrator-badge/revoke
 ```
 
 #### 通報 / モデレーション
