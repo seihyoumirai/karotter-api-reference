@@ -3232,7 +3232,7 @@ Response:
 | `ORANGE` | オレンジ: 認証済みマーク |
 | `PINK` | ピンク: 認証済みマーク |
 | `MUSIC` | 音楽: 承認済み音楽クリエイター |
-| `MUSIC` | イラスト: 承認済みイラストレーター |
+| `ILLUSTRATION` | イラスト: 承認済みイラストレーター |
 - 複数マーク同時付与可能（配列で管理）
 
 #### フラグ操作
@@ -5142,6 +5142,7 @@ Response 200:
 | <img src="/badges/badge_blue.PNG" width="32" height="32" > | `BLUE` | 本人マーク | ある程度の影響力のある者などに運営が管理者APIを通じて付与する |
 | <img src="/badges/badge_gray.PNG" width="32" height="32" > | `GRAY` | 政府関係者マーク | 政府関係者からの申請があった場合に運営が管理者APIを通じて付与する |
 | <img src="/badges/badge_music.PNG" width="32" height="32" > | `MUSIC` | 承認済み音楽クリエイター | 承認済みの音楽クリエイターにのみ付与される |
+| <img src="/badges/badge_illustration.PNG" width="32" height="32" > | `ILLUSTRATION` | 承認済みイラストレーター | 承認済みのイラストレーターにのみ付与される |
 
 ### 課金要素バッジ
 
