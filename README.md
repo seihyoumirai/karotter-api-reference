@@ -14,12 +14,6 @@ Karotterの非公式APIリファレンスです。
 
 ## 目次
 
-| タイトル | 説明 |
-|---------|------|
-| [Karotter API Reference](#karotter-api-reference) | Repositoryの簡単な説明 |
-| [目次](#目次) | 目次 |
-| [詳細](#詳細) | 詳細 |
-
 ### 技術的な情報
 | タイトル | 説明 |
 |---------|------|
@@ -97,15 +91,6 @@ Karotterの非公式APIリファレンスです。
 | [レベル機能](#レベル機能) | レベル機能について |
 | [サブスクリプションプラン一覧](#サブスクリプションプラン一覧) | サブスクリプションプランについて |
 | [高度な検索](#高度な検索) | 高度な検索について |
-
----
-
-## 詳細
-
-| 形態 | 内容 |
-|-----|-----|
-| エンドポイント | 計26カテゴリー / 計481件 |
-| Socket.IO イベント | 計7カテゴリー / 計71件 |
 
 ---
 
@@ -2195,6 +2180,33 @@ Body: {"name":"...","description":"...","iconUrl":"...","bannerUrl":"...","isCom
 POST   /guilds/{guildId}/members/{userId}/transfer-ownership
 ```
 
+### 通知
+
+#### 通知取得
+
+```
+GET    /guilds/mentions
+
+Response 200: {"messages":[ ... ]}
+```
+
+#### 既読
+
+```
+POST   /guilds/{id}/ack       → サーバーを既読
+POST   /channels/{id}/ack     → チャンネルを既読
+```
+
+#### ミュート
+
+```
+PATCH  /guilds/{id}/notifications      → チャンネルをミュート
+Body: { "muted": false|true, "level": "NONE|ALL|MENTIONS" }
+
+PATCH  /channels/{id}/notifications  → チャンネルをミュート
+Body: { "muted": false|true }
+```
+
 ### 基本情報取得
 
 #### サーバーの情報取得
@@ -2411,6 +2423,16 @@ Response 200:
         }
     ]
 }
+```
+
+### ブースト
+
+#### ブースト取得情報
+
+```
+GET    /guilds/boosts
+
+Response 200: {"plan":"FREE","boosts":[]}
 ```
 
 ### モデレーション
